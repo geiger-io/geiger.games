@@ -31,6 +31,11 @@ highlighter: rouge
 # GitHub Pages plugins (automatically included, no need to specify)
 # jekyll-feed and jekyll-sitemap are supported by GitHub Pages
 
+# Game product pages (one Markdown file per game, under _games/)
+collections:
+  games:
+    output: true
+
 # Defaults for posts
 defaults:
   - scope:
@@ -39,4 +44,10 @@ defaults:
     values:
       layout: "post"
       category: "news"
+  - scope:
+      path: "_games"
+      type: "games"
+    values:
+      layout: "game"
+      extra_css: "/css/game.css"
 
