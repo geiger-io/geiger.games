@@ -23,10 +23,6 @@ On Mac, the scoreboard opens in its own separate window instead of over AirPlay.
 
 Up to 20 teams on iPhone and iPad, and up to 30 teams on Mac. You can also play solo, with no teams at all.
 
-## Is Earworm on Android?
-
-Earworm is built for iPhone, iPad and Mac only.
-
 ## Is Earworm on the App Store yet?
 
 Not yet. Earworm is coming soon to the App Store.
