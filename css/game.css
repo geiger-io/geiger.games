@@ -223,12 +223,13 @@
   list-style: decimal;
   margin: 0;
   padding-left: 1.3em;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 64px;
 }
 
 .game-steps li {
-  padding: 16px 0 16px 0.4em;
-  font-size: var(--step-lead);
-  font-weight: 500;
+  padding: 16px 0;
 }
 
 .game-steps li::marker {
@@ -237,7 +238,11 @@
   font-weight: 700;
 }
 
-.game-steps li p { margin: 0; max-width: 36ch; }
+.game-steps li p { margin: 0; font-size: var(--step-lead); font-weight: 500; }
+
+@media (max-width: 760px) {
+  .game-steps ol { grid-template-columns: 1fr; }
+}
 
 /* ---------- Scoring band ---------- */
 .game-scoring {
