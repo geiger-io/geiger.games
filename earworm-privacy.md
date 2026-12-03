@@ -76,4 +76,4 @@ If you have questions about this policy or the App's privacy practices, contact:
 
 **Email:** [support@geiger.games](mailto:support@geiger.games)
 
-**Developer:** [COMPANY]
+**Developer:** Úir Consulting Ltd
