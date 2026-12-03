@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+
+{% include head.html %}
+
+<body>
+
+  {% include header.html %}
+
+  <main class="game-page">
+    <div class="panel">
+      <div class="game-prose">
+        {{ content }}
+      </div>
+    </div>
+  </main>
+
+  {% include footer.html %}
+
+  <script src="{{ "/js/game.js" | prepend: site.baseurl }}"></script>
+
+</body>
+
+</html>

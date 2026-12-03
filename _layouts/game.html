@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+{% include head.html %}
+
+<body>
+
+  {% include header.html %}
+
+  <main class="game-page">
+
+    <section class="game-hero">
+      <div class="game-hero__top">
+        <div>
+          <img class="game-hero__icon" src="{{ page.icon | prepend: site.baseurl }}" alt="" width="72" height="72">
+          <h1 class="game-hero__name">{{ page.name }}</h1>
+        </div>
+        <ul class="game-platforms" aria-label="Platforms">
+          {% for platform in page.platforms %}
+          <li>{{ platform }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <p class="game-hero__tagline">{{ page.tagline }}</p>
+
+      <div class="game-hero__actions">
+        {% if page.store_status == "coming_soon" %}
+        <button type="button" class="game-store-btn" data-available="false" disabled>Coming soon to the App Store</button>
+        {% elsif page.store_url %}
+        <a class="game-store-btn" data-available="true" href="{{ page.store_url }}">Get it on the App Store</a>
+        {% endif %}
+      </div>
+
+      {% if page.hero_image %}
+      <div class="game-hero__media game-reveal">
+        <img src="{{ page.hero_image.src | prepend: site.baseurl }}" alt="{{ page.hero_image.alt }}" width="1600" height="700">
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="panel game-steps">
+      <div class="panel-inner">
+        <h2 class="game-reveal">How to play</h2>
+        <ol>
+          {% for step in page.how_to_play %}
+          <li class="game-reveal">
+            <span class="step-count">{{ forloop.index }}</span>
+            <p>{{ step }}</p>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+
+    {% if page.scoring %}
+    <section class="panel game-scoring">
+      <div class="panel-inner">
+        <h2 class="game-reveal">{{ page.scoring.heading }}</h2>
+        <div class="game-scoring__levels">
+          {% for level in page.scoring.levels %}
+          <div class="game-scoring__level game-reveal">
+            <span class="secs">{{ level.time }}</span>
+            <span class="pts">{{ level.points }}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="game-features">
+      {% for feature in page.features %}
+      <div class="game-feature game-feature--{{ forloop.index | modulo: 3 | plus: 2 }}">
+        <div class="game-feature__inner game-reveal">
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.body }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+
+    {% if page.atmosphere %}
+    <section class="panel game-gallery">
+      <div class="panel-inner">
+        <h2 class="game-reveal">{{ page.atmosphere_heading | default: "What it's for" }}</h2>
+        <div class="game-gallery__grid">
+          {% for shot in page.atmosphere %}
+          <figure class="game-reveal">
+            <img src="{{ shot.src | prepend: site.baseurl }}" alt="{{ shot.alt }}" loading="lazy" width="800" height="1067">
+            <figcaption>{{ shot.caption }}</figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if page.screenshots %}
+    <section class="panel game-gallery">
+      <div class="panel-inner">
+        <h2 class="game-reveal">{{ page.screenshots_heading | default: "Screenshots" }}</h2>
+        <div class="game-gallery__grid">
+          {% for shot in page.screenshots %}
+          {% if shot.mock %}
+          <div class="game-mock game-reveal" role="img" aria-label="{{ shot.alt }}">
+            <div class="game-mock__rings">
+              {% for ring in shot.mock_rings %}
+              <span class="game-mock__ring{% if ring.on %} game-mock__ring--on{% endif %}">{{ ring.label }}</span>
+              {% endfor %}
+            </div>
+            <p>{{ shot.caption }}</p>
+          </div>
+          {% else %}
+          <figure class="game-reveal">
+            <img src="{{ shot.src | prepend: site.baseurl }}" alt="{{ shot.alt }}" loading="lazy" width="800" height="1067">
+            <figcaption>{{ shot.caption }}</figcaption>
+          </figure>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="game-cta">
+      <div class="game-cta__inner game-reveal">
+        <h2>Coming soon</h2>
+        <p class="game-cta__note">{{ page.name }} is {{ page.store_status_label | default: "coming soon to the App Store" }}.</p>
+        <div class="game-cta__links">
+          <a href="{{ page.privacy_url | prepend: site.baseurl }}">Privacy policy</a>
+          <a href="{{ page.support_url | prepend: site.baseurl }}">Support &amp; FAQ</a>
+        </div>
+      </div>
+    </section>
+
+    {% if page.credits %}
+    <section class="panel game-credits">
+      <div class="panel-inner">
+        <p>Pictures on this page, besides {{ page.name }}'s own app icon:</p>
+        <ul>
+          {% for credit in page.credits %}
+          <li><a href="{{ credit.href }}">{{ credit.text }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+    {% endif %}
+
+  </main>
+
+  {% include footer.html %}
+
+  <script src="{{ "/js/game.js" | prepend: site.baseurl }}"></script>
+
+</body>
+
+</html>
