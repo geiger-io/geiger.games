@@ -50,7 +50,7 @@ export class AppsPage {
                         <ul>
                             <li>Interactive map apps</li>
                             <li>Books and book reference apps</li>
-                            <li>Game-type apps</li>
+                            <li>Game-type apps, including <a href="earworm/">Earworm</a>, our party music quiz</li>
                             <li>Real Estate apps</li>
                             <li>Playbooks</li>
                             <li>Companion apps</li>
